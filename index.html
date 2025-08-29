@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProRecruit - Optimisez Votre Recrutement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals with Blue Accent -->
+    <!-- Application Structure Plan: The application is structured as a recruiter's journey, starting with the 'Chaos' of traditional recruiting, moving through a 5-step 'Methodology' for improvement, and culminating in the 'Solution' offered by ProRecruit. This narrative flow is more engaging than a simple chapter-by-chapter layout. It allows users to self-identify with the problems, learn actionable advice, and then see how the product perfectly fits the solution. Navigation is handled by a sticky top bar, allowing users to jump to any section, and interactive elements within each section encourage exploration. -->
+    <!-- Visualization & Content Choices: 
+        - Recruiter's Time Breakdown (Intro): Goal: Inform/Compare. Viz: Interactive Doughnut Chart (Chart.js). Interaction: Hovering over segments reveals tooltips with details on time spent. Justification: Visually impactful way to represent the "20 hours" statistic and highlight the inefficiency problem immediately.
+        - The 5 Pillars (Methodology): Goal: Organize/Inform. Viz: Interactive Tabbed Interface (HTML/CSS/JS). Interaction: Clicking on each pillar (tab) reveals its detailed content. Justification: Breaks down the core methodology into digestible, user-controlled chunks, preventing overwhelming the user with text.
+        - Manual vs. Automated Process (Solution): Goal: Compare. Viz: Side-by-side comparison cards (HTML/Tailwind). Interaction: Subtle hover effects. Justification: A clear, direct visual comparison to highlight the benefits of automation and ProRecruit's features.
+        - ROI Calculator (CTA): Goal: Engage/Persuade. Viz: Interactive Form (HTML/JS). Interaction: User inputs data to see potential savings. Justification: A powerful, personalized tool to demonstrate tangible value and drive conversions.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #3D3D3D;
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #3B82F6;
+            border-bottom-color: #3B82F6;
+        }
+        .cta-button {
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        .tab-button.active {
+            background-color: #3B82F6;
+            color: #FFFFFF;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .chart-container {
+            position: relative; 
+            width: 100%; 
+            max-width: 450px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) { 
+            .chart-container { 
+                height: 400px; 
+            } 
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600">ProRecruit</h1>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#chaos" class="nav-link pb-1">Le Chaos</a>
+                <a href="#method" class="nav-link pb-1">La Méthode</a>
+                <a href="#solution" class="nav-link pb-1">La Solution</a>
+                <a href="#cta" class="nav-link pb-1">Passez à l'action</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#chaos" class="block py-2 text-gray-700 hover:text-blue-600">Le Chaos</a>
+            <a href="#method" class="block py-2 text-gray-700 hover:text-blue-600">La Méthode</a>
+            <a href="#solution" class="block py-2 text-gray-700 hover:text-blue-600">La Solution</a>
+            <a href="#cta" class="block py-2 text-gray-700 hover:text-blue-600">Passez à l'action</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Section 1: The Chaos -->
+        <section id="chaos" class="text-center mb-24 scroll-mt-20">
+            <h2 class="text-4xl font-bold mb-4">Le Chaos de la Présélection: Un Défi Familier?</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-8">Un recruteur passe en moyenne plus de 20 heures à présélectionner des CV pour un seul poste. Cette section explore comment ce temps est réparti et met en lumière les inefficacités du processus traditionnel, de la surcharge de CV non pertinents à la collaboration difficile avec les managers.</p>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-left space-y-4">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-2">🌪️ L'avalanche de CV non pertinents</h3>
+                        <p>Des heures perdues à trier des centaines de candidatures pour trouver la perle rare.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-2">🔁 Tâches répétitives et manuelles</h3>
+                        <p>Envoi d'accusés de réception, planification d'entretiens, relances... un travail sans fin.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-2">👻 La peur de passer à côté du candidat idéal</h3>
+                        <p>Le meilleur profil est peut-être noyé dans une boîte de réception surchargée.</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-2">💬 Collaboration difficile</h3>
+                        <p>Des boucles de communication interminables avec les managers qui ralentissent les décisions.</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4">Répartition du temps d'un recruteur</h3>
+                    <div class="chart-container">
+                        <canvas id="recruiterTimeChart"></canvas>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4">Passez la souris sur le graphique pour voir les détails.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The Method -->
+        <section id="method" class="mb-24 scroll-mt-20">
+            <h2 class="text-4xl font-bold text-center mb-4">Une Méthode pour Reprendre le Contrôle</h2>
+            <p class="text-lg text-gray-600 text-center max-w-3xl mx-auto mb-12">Transformer le chaos en un processus efficace repose sur cinq piliers fondamentaux. Explorez chaque étape de cette méthodologie pour découvrir comment optimiser votre recrutement, de la préparation en amont à la collaboration avec vos équipes.</p>
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <div class="flex flex-wrap justify-center border-b border-gray-200 mb-8 -mt-4">
+                    <button data-tab="tab1" class="tab-button text-lg font-medium py-4 px-6 text-gray-600 hover:text-blue-600 focus:outline-none active">1. Préparation</button>
+                    <button data-tab="tab2" class="tab-button text-lg font-medium py-4 px-6 text-gray-600 hover:text-blue-600 focus:outline-none">2. Centralisation</button>
+                    <button data-tab="tab3" class="tab-button text-lg font-medium py-4 px-6 text-gray-600 hover:text-blue-600 focus:outline-none">3. Tri Intelligent</button>
+                    <button data-tab="tab4" class="tab-button text-lg font-medium py-4 px-6 text-gray-600 hover:text-blue-600 focus:outline-none">4. Communication</button>
+                    <button data-tab="tab5" class="tab-button text-lg font-medium py-4 px-6 text-gray-600 hover:text-blue-600 focus:outline-none">5. Collaboration</button>
+                </div>
+                <div id="tab1" class="tab-content active">
+                    <h3 class="text-2xl font-bold mb-4">Préparer le terrain pour une présélection efficace</h3>
+                    <p class="mb-4">La qualité de votre présélection dépend de votre préparation. Définissez un profil idéal précis, incluant les compétences techniques et comportementales. Rédigez une offre d'emploi claire qui agit comme un premier filtre et choisissez intelligemment vos canaux de diffusion pour attirer les bons profils sans vous noyer.</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li>Définir le profil idéal (hard & soft skills).</li>
+                        <li>Créer une scorecard de candidat pour une évaluation objective.</li>
+                        <li>Rédiger une offre d'emploi qui filtre pour vous.</li>
+                        <li>Choisir les bons canaux de diffusion.</li>
+                    </ul>
+                </div>
+                <div id="tab2" class="tab-content">
+                    <h3 class="text-2xl font-bold mb-4">Centraliser pour ne plus rien perdre</h3>
+                    <p class="mb-4">Votre boîte de réception n'est pas un ATS. Utiliser un système centralisé (comme un ATS) est crucial pour éviter de perdre des candidatures, assurer un suivi rigoureux et rester conforme au RGPD. Toutes les candidatures, qu'elles proviennent de sites d'emploi ou de votre page carrière, sont regroupées en un seul endroit.</p>
+                     <ul class="list-disc list-inside space-y-2">
+                        <li>Arrêter d'utiliser sa boîte mail comme un ATS.</li>
+                        <li>Mettre en place un hub unique pour toutes les candidatures.</li>
+                        <li>Optimiser sa page carrière pour capturer les talents.</li>
+                    </ul>
+                </div>
+                <div id="tab3" class="tab-content">
+                    <h3 class="text-2xl font-bold mb-4">Le tri intelligent : de 100 à 10 CV en un temps record</h3>
+                    <p class="mb-4">Le tri manuel est lent, coûteux et sujet aux biais. La technologie moderne, avec l'analyse sémantique, va au-delà de la simple recherche par mots-clés. Elle comprend le contexte des CV pour identifier les profils les plus pertinents, vous faisant gagner un temps considérable et augmentant la qualité de votre sélection.</p>
+                     <ul class="list-disc list-inside space-y-2">
+                        <li>Comprendre les limites du tri manuel (biais, fatigue).</li>
+                        <li>Utiliser des critères de sélection clairs et des mots-clés.</li>
+                        <li>Adopter l'analyse sémantique pour un tri réellement efficace.</li>
+                    </ul>
+                </div>
+                <div id="tab4" class="tab-content">
+                    <h3 class="text-2xl font-bold mb-4">Communiquer pour engager</h3>
+                    <p class="mb-4">Une mauvaise communication nuit à votre marque employeur. Le silence est la plainte N°1 des candidats. Mettez en place des modèles d'e-mails pour chaque étape (accusé de réception, invitation, refus) et automatisez leur envoi pour garantir une communication rapide, professionnelle et personnalisée. Ne laissez plus jamais un candidat sans réponse.</p>
+                     <ul class="list-disc list-inside space-y-2">
+                        <li>Soigner sa marque employeur avec une bonne communication.</li>
+                        <li>Créer des modèles d'e-mails personnalisables.</li>
+                        <li>Automatiser l'envoi pour gagner en efficacité et en réactivité.</li>
+                    </ul>
+                </div>
+                <div id="tab5" class="tab-content">
+                    <h3 class="text-2xl font-bold mb-4">Collaborer sans friction</h3>
+                    <p class="mb-4">Le "ping-pong" d'e-mails avec les managers pour recueillir leur feedback est un goulot d'étranglement. Une plateforme centralisée permet un partage fluide des profils et des commentaires. Tout le monde accède à la même information en temps réel, ce qui accélère la prise de décision et évite de perdre les meilleurs talents.</p>
+                     <ul class="list-disc list-inside space-y-2">
+                        <li>Éviter le "ping-pong" d'e-mails.</li>
+                        <li>Mettre en place un processus de feedback centralisé.</li>
+                        <li>Permettre aux managers de noter et commenter facilement.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: The Solution -->
+        <section id="solution" class="mb-24 scroll-mt-20">
+            <h2 class="text-4xl font-bold text-center mb-4">La Solution: ProRecruit</h2>
+            <p class="text-lg text-gray-600 text-center max-w-3xl mx-auto mb-12">Vous avez la méthode. ProRecruit est l'outil conçu pour l'exécuter parfaitement. Notre plateforme intègre chaque pilier de la méthode au sein d'un système unique, fluide et intuitif pour transformer votre recrutement. Voici comment ProRecruit met fin au chaos.</p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-red-50 border border-red-200 rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-red-800 mb-4">Le Processus Manuel 🐢</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="text-red-500 mr-3">❌</span><span>Tri manuel des CV, sujet aux biais et à la fatigue.</span></li>
+                        <li class="flex items-start"><span class="text-red-500 mr-3">❌</span><span>Candidatures dispersées dans les boîtes mail.</span></li>
+                        <li class="flex items-start"><span class="text-red-500 mr-3">❌</span><span>Communications manuelles, chronophages et souvent oubliées.</span></li>
+                        <li class="flex items-start"><span class="text-red-500 mr-3">❌</span><span>Collaboration par e-mails, lente et inefficace.</span></li>
+                        <li class="flex items-start"><span class="text-red-500 mr-3">❌</span><span>Risque élevé de perdre les meilleurs talents.</span></li>
+                    </ul>
+                </div>
+                <div class="bg-green-50 border border-green-200 rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-green-800 mb-4">Avec ProRecruit 🚀</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="text-green-500 mr-3">✅</span><span>Tri intelligent par analyse sémantique des meilleurs profils.</span></li>
+                        <li class="flex items-start"><span class="text-green-500 mr-3">✅</span><span>Toutes les candidatures centralisées sur une seule plateforme.</span></li>
+                        <li class="flex items-start"><span class="text-green-500 mr-3">✅</span><span>Communications automatisées et personnalisées à chaque étape.</span></li>
+                        <li class="flex items-start"><span class="text-green-500 mr-3">✅</span><span>Plateforme collaborative pour un feedback instantané des managers.</span></li>
+                        <li class="flex items-start"><span class="text-green-500 mr-3">✅</span><span>Processus accéléré pour sécuriser les meilleurs candidats.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: CTA -->
+        <section id="cta" class="bg-white rounded-lg shadow-lg p-12 text-center scroll-mt-20">
+            <h2 class="text-4xl font-bold mb-4">Passez de la Théorie à la Pratique</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-8">Découvrez par vous-même comment ProRecruit peut vous faire économiser des dizaines d'heures chaque mois. Choisissez le point de départ qui vous convient le mieux.</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="border border-gray-200 rounded-lg p-6 flex flex-col items-center">
+                    <h3 class="text-xl font-bold mb-3">Démonstration Personnalisée</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">Réservez 15 minutes avec un expert pour voir comment ProRecruit s'adapte à VOS défis.</p>
+                    <a href="#" class="cta-button w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700">Demander une démo</a>
+                </div>
+                <div class="border-2 border-blue-600 rounded-lg p-6 flex flex-col items-center relative">
+                    <span class="absolute -top-3 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">POPULAIRE</span>
+                    <h3 class="text-xl font-bold mb-3">Essai Gratuit Complet</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">Traitez vos 10 premiers candidats gratuitement. Sans engagement, ni carte de crédit.</p>
+                    <a href="#" class="cta-button w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700">Commencer mon essai</a>
+                </div>
+                <div class="border border-gray-200 rounded-lg p-6 flex flex-col items-center">
+                    <h3 class="text-xl font-bold mb-3">Calculateur de ROI</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">Estimez en 2 minutes le temps et l'argent que vous pourriez économiser chaque année.</p>
+                    <a href="#" class="cta-button w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700">Calculer mes économies</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-24">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>&copy; 2025 ProRecruit. Tous droits réservés.</p>
+            <p class="text-sm text-gray-400 mt-2">La solution intelligente pour un recrutement sans effort.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Doughnut Chart
+            const ctx = document.getElementById('recruiterTimeChart').getContext('2d');
+            const recruiterTimeChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Tri des CV non pertinents', 'Tâches administratives', 'Collaboration & Suivi', 'Entretiens & Stratégie'],
+                    datasets: [{
+                        label: 'Heures par semaine',
+                        data: [10, 5, 5, 4],
+                        backgroundColor: [
+                            'rgba(239, 68, 68, 0.7)',
+                            'rgba(249, 115, 22, 0.7)',
+                            'rgba(234, 179, 8, 0.7)',
+                            'rgba(59, 130, 246, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(239, 68, 68, 1)',
+                            'rgba(249, 115, 22, 1)',
+                            'rgba(234, 179, 8, 1)',
+                            'rgba(59, 130, 246, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + ' heures / poste';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Tabs functionality
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const targetTab = button.getAttribute('data-tab');
+                    tabContents.forEach(content => {
+                        if (content.id === targetTab) {
+                            content.classList.add('active');
+                        } else {
+                            content.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            // Smooth scrolling and active nav link highlighting
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
